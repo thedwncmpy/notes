@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "database_id": "31073c7809a9819ea887cab9070d051b",
+  "notes_root": "/Users/edwinolivares/notes",
+  "mappings": {
+    "sil": {
+      "relation_page_id": "31673c7809a980f28fd7db2e5c1972dd",
+      "relation_property": "notebook"
+    },
+    "project": {
+      "relation_page_id": "31073c7809a9814cbb12eaae5f716728",
+      "relation_property": "notebook"
+    }
+  }
+}
