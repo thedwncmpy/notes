@@ -10,6 +10,14 @@
     "project": {
       "relation_page_id": "31073c7809a9814cbb12eaae5f716728",
       "relation_property": "notebook"
+    },
+    "blogs": {
+      "relation_page_id": "31873c7809a9805a9600e0a68b526073",
+      "relation_property": "notebook"
     }
+  },
+  "watch": {
+    "default_cooldown_seconds": 60,
+    "files": {}
   }
 }

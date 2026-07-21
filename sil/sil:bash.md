@@ -1,10 +1,12 @@
 [TOC]
 
+---
+
 ## terminal and finder
 
 the terminal is a repl (read print eval loop). the way to think about what is happening on you computer in the simplest terms is you run a terminal program (ex. ghostty) and you have a bash (or zsh) shell instance.
 
-> [!TIP] bash instance exist in the context of the files on your system. run 'pwd' to figure out where you are.
+> [!NOTE] bash instance exist in the context of the files on your system. run 'pwd' to figure out where you are.
 
 whether you are using the gui file explorer or a terminal they both reference the same underlying file system hence the reason they do not need to be synced.
 
@@ -18,8 +20,8 @@ whether you are using the gui file explorer or a terminal they both reference th
 
 grep - used to search a file or input stream with a particular pattern (regex) or word. to avoid special character being interpreted. if you don't specify a file as the second argument it will read from the stadard input.
 
-- _'word/pattern'_- searches for words that start with pattern.
-- _'word/pattern$'_- searches for words that end with pattern.
+- *'word/pattern'*- searches for words that start with pattern.
+- *'word/pattern$'*- searches for words that end with pattern.
 
 **useful flags**
 
@@ -398,15 +400,16 @@ esac
 
 given a csv file.
 
-```csv
+```
 name, occupation
 edwin, freelancer
 ```
 
 - tr - translate characters (ex. echo $PATH | tr : '\n')
+
   we can run some commands to make it more legible. first thing we can do is translate the commas to tabs.
 
-```text
+```
 # cat data.csv | tr , '\t'
 name	 occupation
 edwin	 freelancer
@@ -414,7 +417,7 @@ edwin	 freelancer
 
 we can also extract a certain column if we are interested in only those values. -d is delimeter and -f stands for field (starting at 1).
 
-```text
+```
 # cat data.csv | cut -d , -f 1
 name
 edwin
@@ -423,11 +426,17 @@ edwin
 ## more commands
 
 1. sed - used for pattern matching so that you can replace sections or letters in a partiucalar expression.
+
 2. grep - grep is used to find a pattern or world in a file or files.
+
 3. awk - to me it can be used as a more powerful cut, that can also match on expressions.
+
 4. sort - sorts the output
+
 5. uniq - can filter down to just unique values, ex. flag -c to give the count of each uniq element.
+
 6. wc - give the line, word, and character count of an output.
+
 7. find - finds all of the files and files in subdirectories. can give certain flags to find certain types of files.
 
 ## bash arguments
@@ -700,11 +709,11 @@ ls files/@(foo|ba?).*
 
 in the case where you are trying to glob a directory. if there is nothing that exist within it and you ls it it will print the nameofthedirectory/\*. in some cases you don't want this behavior you want to error out. for this case you can set the nullglob. this will make it so that if you try to perform an action on a glob that has not elements it will return 0 un length or blank.
 
-> [!TIP] make sure that you only activiate this in particular cases. if you have it set, and lets say you ls glob and that glob has no matching values it would run ls on the current directory.
+> [!NOTE] make sure that you only activiate this in particular cases. if you have it set, and lets say you ls glob and that glob has no matching values it would run ls on the current directory.
 
 ### dotglob
 
-allows you to glob empty files. if you don't want to set this, you can just add a dot before and it will match (ex. directory/.\* -> will match the hidden files in directory). if you want to use the . notation make sure to have dotglob unset and nullglob set. why? you could likely get duplicate files, especially if you are using the '._' globbing with '_'.
+allows you to glob empty files. if you don't want to set this, you can just add a dot before and it will match (ex. directory/.\* -> will match the hidden files in directory). if you want to use the . notation make sure to have dotglob unset and nullglob set. why? you could likely get duplicate files, especially if you are using the '.*' globbing with '*'.
 
 ## brace expansion
 
@@ -1208,7 +1217,7 @@ done
 
 pipes are unique in the sense that they block until they read or get some sort of information. to make a pipe you have the use the mkfifo command. when you read from the pipe it will hang (wait for input) and you can feed it data.
 
-```text
+```
 mkfifo pipe
 
 cat pipe

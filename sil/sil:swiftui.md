@@ -1,5 +1,7 @@
 [TOC]
 
+---
+
 # unorganized thoughts
 
 the following will just represent some of the nuance things ive learned about trying to develop an ipad/mobile browser using swiftui and uikit.
@@ -29,7 +31,8 @@ in my use case, i was running through a quick demo where i wanted cmd + \ to tog
 
 i've only inencountered two types of variables in swift so far, variables for data values (booleans, ints, etc) and functions (closures). when passing the first kind it is generally straightfoward, you pass the value with the variable name in ()s. when passing a closure and it happens the be the final element you can omit the () and just wrap it in {}.
 
-> data type -> _functionname_ (variablename: value)
-> function -> _functionname_ { function }
+> data type -> *functionname* (variablename: value)
+> function -> *functionname* { function }
 > same as
-> function -> _functionname_ ( variablename: { function } )
+> function -> *functionname* ( variablename: { function } )
+
